@@ -368,9 +368,9 @@ services:
         docker cp /assets/nomad.png nomad_oasis_app:/app/run/gui/nomad.png
         echo "copying nomad-oasis.png"
         docker cp /assets/nomad-oasis.png nomad_oasis_app:/app/run/gui/nomad-oasis.png
-        echo "copying nomad-text.png"
-        docker cp /assets/nomad-text.png nomad_oasis_app:/app/run/gui/nomad-text.png
-        docker cp /assets/nomad-text.png nomad_oasis_app:/opt/venv/lib/python3.12/site-packages/nomad/app/static/gui/nomad-text.png
+        echo "copying battspace_long.svg"
+        docker cp /assets/battspace_long.svg nomad_oasis_app:/app/run/gui/assets/nomad_logo_full_light-B69mFFab.svg
+        docker cp /assets/battspace_long.svg nomad_oasis_app:/app/run/gui/assets/nomad_logo_full_dark-CJ3Ash1h.svg
         echo "copier is finished"
     depends_on:
       app:
