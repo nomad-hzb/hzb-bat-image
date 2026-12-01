@@ -362,12 +362,18 @@ services:
         sleep 10
         echo "copying favicon"
         docker cp /assets/favicon.ico nomad_oasis_app:/app/run/gui/favicon.ico
+        docker cp /assets/favicon.png nomad_oasis_app:/app/run/gui/favicon.png
+         docker cp /assets/favicon.ico nomad_oasis_app:/app/run/gui_configured/favicon.ico
+        docker cp /assets/favicon.png nomad_oasis_app:/app/run/gui_configured/favicon.png
         echo "copying high res favicon"
         docker cp /assets/favicon-hres.png nomad_oasis_app:/app/run/gui/favicon-hres.png
+        docker cp /assets/favicon-hres.png nomad_oasis_app:/app/run/gui_configured/favicon-hres.png
         echo "copying nomad.png"
         docker cp /assets/nomad.png nomad_oasis_app:/app/run/gui/nomad.png
+        docker cp /assets/nomad.png nomad_oasis_app:/app/run/gui_configured/nomad.png
         echo "copying nomad-oasis.png"
         docker cp /assets/nomad-oasis.png nomad_oasis_app:/app/run/gui/nomad-oasis.png
+        docker cp /assets/nomad-oasis.png nomad_oasis_app:/app/run/gui_configured/nomad-oasis.png
         echo "copying battspace_long.svg"
         docker cp /assets/battspace_long.svg nomad_oasis_app:/app/run/gui/assets/nomad_logo_full_light-B69mFFab.svg
         docker cp /assets/battspace_long.svg nomad_oasis_app:/app/run/gui/assets/nomad_logo_full_dark-CJ3Ash1h.svg
