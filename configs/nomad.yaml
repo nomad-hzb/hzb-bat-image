@@ -25,7 +25,7 @@ plugins:
       nomad_north_jupyter.north_tools:jupyter:
         north_tool:
           #image: ghcr.io/nomad-hzb/hzb-emil-image/jupyter:main
-          image: ghcr.io/nomad-hzb/hzb-bat-image/jupyter:main
+          image: ghcr.io/nomad-hzb/hzb-bat-image/jupyter:v0.2.6
           # path_prefix: lab/tree
           # with_path: true
           # mount_path: /home/jovyan
@@ -34,7 +34,7 @@ plugins:
       nomad_north_voila.north_tools:voila:
         north_tool:
           #image: ghcr.io/nomad-hzb/hzb-emil-image/jupyter:main
-          image: ghcr.io/nomad-hzb/hzb-bat-image/jupyter:main
+          image: ghcr.io/nomad-hzb/hzb-bat-image/jupyter:v0.2.6
           # path_prefix: voila/render
           # with_path: true
           # mount_path: /home/jovyan
@@ -55,6 +55,9 @@ plugins:
       "nomad_battery_space.schema_packages:hzb_bs_assembly_package",
       "nomad_battery_space.schema_packages:hzb_bs_measurement_package",
       "nomad_battery_space.schema_packages:hzb_utilities_voila_notebook",
+      "nomad_battery_space.schema_packages:hzb_utilities_product_info",
+      "nomad_battery_space.dashboards:changelog_dashboard",
+      "nomad_battery_space.dashboards:maintenance_dashboard",
       "apps/1_all/1_entries",
       "apps/3_experiment/1_eln",
       "nomad_battery_space.apps:hzb_bat_search_app_entry_point",
