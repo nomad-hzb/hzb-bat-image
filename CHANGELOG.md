@@ -2,6 +2,37 @@
 
 All notable changes to this NOMAD oasis will be documented in this file.
 
+## [0.2.6]
+
+### nomad-battery-space plugin v0.2.6
+
+#### Added
+- **Chemicals made in-house**: `BS_Chemical` now also describes chemicals made in-house (e.g. binder solution, synthesized or spray-dried active material): input chemicals with role and amounts, synthesis (incl. new `yield_percent`), processing, volume and weights; elements of the input chemicals are included in `aggregated_elements`
+- **Processing steps for electrode sheets and samples** (e.g. casting, drying, calendering, cutting)
+- **Active material mass** in `ElectrodeSample`; battery cells show the active material mass of the working electrode (read-only)
+- **Separator layers**: number of stacked separator layers in `BatterySample` and `CoinCellBattery`
+- **Product amount** in `product_info` (number of pieces, e.g. a pack of separator sheets) for all battery entry types
+- **Search app**: new filters for chemicals (volume/mass, chemical references, synthesis yield), active material mass, separator layers and product amount
+- **Entry type category "HZB Battery"**: all battery entry types are grouped under their own filter chip in the "Create entry" dialog
+- **Dashboards** "Changelog" and "Maintenance" that render external Markdown pages in the NOMAD look
+- **Documentation**: new tutorial page "Workflow" describing how to document battery samples step by step
+
+#### Changed
+- `ElectrodeMaterial` is replaced by `BS_Chemical` and hidden from "Create entry"; existing entries stay readable and editable until they are migrated
+
+#### Fixed
+- The entry name of new entries is now the name of the sample instead of the file name (search, project overview, reference selection)
+- **Voilá dashboards**: on smaller monitors the horizontal scroll bar of the grid is now shown directly below the grid instead of at the very bottom of the page (bug "cut-off input table" reported by a test user)
+
+### Oasis
+
+#### Added
+- `nomad-material-processing` as dependency; its schema packages (`nomad_material_processing:schema`, `nomad_material_processing.solution:schema`) are activated in `nomad.yaml`
+
+#### Changed
+- **Branding**: the wide NOMAD logo is replaced by the Battery Data Space logo (`battspace_long.svg`, light and dark); favicons and logos are also replaced in the classic GUI (v1)
+- Technical: nginx 1.31.9 (security update)
+
 ## [0.2.5]
 
 ### nomad-battery-space plugin v0.2.5
