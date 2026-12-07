@@ -28,6 +28,24 @@ gzip_types
     application/x-javascript
     application/json;
 
+# HZB local change (2026-12): raise the default request body limit.
+#
+# Why: The Oasis template only sets client_max_body_size for the upload,
+# bundle and NORTH locations. All other paths, including the ELN save
+# endpoint POST /backend/api/v1/entries/<id>/edit, fall back to the nginx
+# default of 1 MB. Saving ELN entries with several new subsections failed
+# with "413 Payload Too Large" (seen on prod, 2026-12-04).
+#
+# Likely cause: the NOMAD GUI serializes the full resolved section
+# definition (m_def) into the edit payload instead of a reference string,
+# which inflates the request size. Reported in the NOMAD Discord: [Link]
+#
+# Locations with their own limit (uploads 35g, NORTH 500m) are unaffected.
+#
+# Before removing: check whether the GUI bug is fixed AND whether the
+# upstream template now sets its own limit for the API.
+client_max_body_size 50m;
+
 # The GUI owns the root path. NOMAD and all other backend services are
 # mounted below /backend.
 location = / {
