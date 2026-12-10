@@ -22,7 +22,7 @@ requires-python = ">=3.11"
 license = { file = "LICENSE" }
 dependencies = [
   "nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git@v1.0.1",
-  "nomad-lab[parsing,infrastructure]==2.0.1",
+  "nomad-lab[parsing,infrastructure]==2.0.2",
   "setuptools",
   "netcdf4==1.7.2",
   'nomad-material-processing',
@@ -36,7 +36,7 @@ repository = "https://github.com/nomad-hzb/hzb-bat-image"
 plugins = [
   "nomad-north-jupyter>=0.2.6",
   "nomad-north-voila>=0.1.15",
-  "nomad-gui==2.0.1",
+  "nomad-gui==2.0.2",
   # "pynxtools==0.12.0",
   # "pynxtools-apm>=0.4.2",
   # "pynxtools-ellips>=0.1.1",
@@ -74,7 +74,7 @@ jupyter = [
 gpu-action = []
 cpu-action = []
 
-dev = ["nomad-lab[infrastructure, dev]==2.0.1"]
+dev = ["nomad-lab[infrastructure, dev]==2.0.2"]
 
 [tool.uv]
 extra-index-url = [
