@@ -1219,7 +1219,7 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy" },
+    { name = "numpy", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880", size = 13466174, upload-time = "2025-07-26T12:03:12.549Z" }
 wheels = [
@@ -1315,7 +1315,7 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy" },
+    { name = "numpy", marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/83/5a/a55177dd22553a277388e8a1b3220e92de91bacb28356cdc73caa240121d/contourpy-1.4.0.tar.gz", hash = "sha256:20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1", size = 13323726, upload-time = "2026-09-11T19:05:05.808Z" }
 wheels = [
@@ -2312,8 +2312,8 @@ name = "httpcore2"
 version = "2.13.1"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
-    { name = "h11" },
-    { name = "truststore" },
+    { name = "h11", marker = "sys_platform != 'emscripten'" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cb/f3/1db7aa2bc2524062192bb0e0323969492d1883152a232fe36eea65f4e35c/httpcore2-2.13.1.tar.gz", hash = "sha256:e0aa977abe17e69a3b820a24542a6fa88702676d83880b8d194dcd18408e5103", size = 68071, upload-time = "2026-09-23T07:47:22.372Z" }
 wheels = [
@@ -4476,6 +4476,39 @@ wheels = [
 ]
 
 [[package]]
+name = "nexuscreator"
+version = "2.2.0"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "h5py" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9f/f0/c14c147c074a98cfb5b84166be0cf9b85805ba75ed746023955d1c098e7e/nexuscreator-2.2.0.tar.gz", hash = "sha256:2a2a019790271c7b0b01bb567af026e78ccb4b96fb67cfca65d4e87a2a734eb4", size = 639635, upload-time = "2026-12-11T13:41:56.141Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ce/c1/77903d8f1ea697d930a1017171202bf4236c8d5768a50afc430033c3d301/nexuscreator-2.2.0-py3-none-any.whl", hash = "sha256:3be33ce63754925d6551b3e19abe668b3e317f95fa433a0884a8bbc29d809826", size = 898545, upload-time = "2026-12-11T13:41:52.593Z" },
+]
+
+[package.optional-dependencies]
+validator = [
+    { name = "nexusvalidator" },
+]
+
+[[package]]
+name = "nexusvalidator"
+version = "0.1.0"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "h5py" },
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9e/f3/3a2a343766af49d6cf1259fdeb8f6694b1ba1def2071c5bdea332b9154e8/nexusvalidator-0.1.0.tar.gz", hash = "sha256:ae996590ddd5c3d760d880cdd616d845e665f60cb13f3bed9d0340bb034e8470", size = 551923, upload-time = "2026-12-02T16:38:57.303Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/46/d8e5dfcf02715517c714c03d9ec8e71b80c0fdeaa365315c907b617fe82a/nexusvalidator-0.1.0-py3-none-any.whl", hash = "sha256:b1d24b9d0bba22ee3e569f26b61e152f27556a7468cdb19f09471690893415f0", size = 882726, upload-time = "2026-12-02T16:38:45.591Z" },
+]
+
+[[package]]
 name = "nomad-baseclasses"
 version = "1.0.0"
 source = { git = "https://github.com/nomad-hzb/nomad-baseclasses.git?rev=v1.0.1#e2af3db7613e7bab3bf370aa554582bee9a3e9a3" }
@@ -4534,6 +4567,7 @@ plugins = [
     { name = "nomad-baseclasses" },
     { name = "nomad-battery-space" },
     { name = "nomad-gui" },
+    { name = "nomad-nexuscreator" },
     { name = "nomad-normalizer-plugin-bandstructure" },
     { name = "nomad-normalizer-plugin-dos" },
     { name = "nomad-normalizer-plugin-simulation-workflow" },
@@ -4565,6 +4599,7 @@ requires-dist = [
     { name = "nomad-lab", extras = ["dev", "infrastructure"], marker = "extra == 'dev'", specifier = "==2.0.2" },
     { name = "nomad-lab", extras = ["infrastructure", "parsing"], specifier = "==2.0.2" },
     { name = "nomad-material-processing" },
+    { name = "nomad-nexuscreator", marker = "extra == 'plugins'", specifier = ">=0.2,<0.3" },
     { name = "nomad-normalizer-plugin-bandstructure", marker = "extra == 'plugins'", specifier = ">=1.0.4" },
     { name = "nomad-normalizer-plugin-dos", marker = "extra == 'plugins'", specifier = ">=1.0.7" },
     { name = "nomad-normalizer-plugin-simulation-workflow", marker = "extra == 'plugins'", specifier = ">=1.0.5" },
@@ -4718,6 +4753,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/cc/30/bc8d5b4859bf824986672eb9f08e4d856f29a85ad18414523b3fb77d6ec5/nomad_material_processing-1.0.7.tar.gz", hash = "sha256:ba240ed4a8350f74520dea31b52a6b198bbbc47704320af528c22d8e4f7a9b8b", size = 590559, upload-time = "2026-11-06T09:33:29.01Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7b/df/a8cce7bc5918a6f2fa6ede4a13d3f1716b43f8a879cf50380c62d88b01b3/nomad_material_processing-1.0.7-py3-none-any.whl", hash = "sha256:78c43d8a52ae5de9f3eb48def468ded61d22824a43adc3697abcde934d8aee49", size = 55121, upload-time = "2026-11-06T09:33:27.509Z" },
+]
+
+[[package]]
+name = "nomad-nexuscreator"
+version = "0.2.0"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "nexuscreator", extra = ["validator"] },
+    { name = "nomad-lab" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a7/ba/019661de43870e572e3e3d7696e2ddf7e4a52053679ef253644669e491ca/nomad_nexuscreator-0.2.0.tar.gz", hash = "sha256:8fd0e18e710741bec6f10a82a9a72dd739b03b5ecc6802be0b336536c865a1f5", size = 1019872, upload-time = "2026-12-11T13:53:56.654Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/76/8e/3d51679112cecbcb258ba5c5ce33eda863412caea561272a736db5aa1ae2/nomad_nexuscreator-0.2.0-py3-none-any.whl", hash = "sha256:f09e837398f35f91a07d1b61b2a02217e55fe2c5ede50ffa011a04cdf2757737", size = 17063, upload-time = "2026-12-11T13:53:54.332Z" },
 ]
 
 [[package]]
@@ -5614,7 +5662,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
-    { name = "ptyprocess" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -5755,10 +5803,10 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "flexcache" },
-    { name = "flexparser" },
-    { name = "platformdirs" },
-    { name = "typing-extensions" },
+    { name = "flexcache", marker = "python_full_version < '3.12'" },
+    { name = "flexparser", marker = "python_full_version < '3.12'" },
+    { name = "platformdirs", marker = "python_full_version < '3.12'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/52/9d/b1379cdbd33a49d17d627bc24e2b63cca06a1c5343b38072d2889499e82e/pint-0.25.3.tar.gz", hash = "sha256:f8f5df6cf65314d74da1ade1bf96f8e3e4d0c41b51577ac53c49e7d44ca5acee", size = 255106, upload-time = "2026-03-19T21:57:08.72Z" }
 wheels = [
@@ -5784,10 +5832,10 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "flexcache" },
-    { name = "flexparser" },
-    { name = "platformdirs" },
-    { name = "typing-extensions" },
+    { name = "flexcache", marker = "python_full_version >= '3.12'" },
+    { name = "flexparser", marker = "python_full_version >= '3.12'" },
+    { name = "platformdirs", marker = "python_full_version >= '3.12'" },
+    { name = "typing-extensions", marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9f/bc/2c38c32e0fb1f966d3695f4493a3f3ce2cc0cca1bbe7c958b92261b31af9/pint-0.26.1.tar.gz", hash = "sha256:1bbde36eae57a5a289cd05081c6405618a5899814940752064ce351cd0204f71", size = 273631, upload-time = "2026-09-10T21:16:49.712Z" }
 wheels = [
@@ -6819,7 +6867,7 @@ name = "pyzmq"
 version = "27.2.0"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy'" },
+    { name = "cffi", marker = "implementation_name == 'pypy' and sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e7/8d/5b3d5631c2f4b4b8862f64cd0c9eb777b5710eeb5125b4be8dd0a200a4c0/pyzmq-27.2.0.tar.gz", hash = "sha256:54d4259d1bfae24ecdb5ca79f7acc2eac6c286a02d6a0ae617797cb45f0726d3", size = 292316, upload-time = "2026-08-20T19:08:21.19Z" }
 
@@ -7738,7 +7786,7 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy" },
+    { name = "numpy", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c5/cb/2f6d79c7576e22c116352a801f4c3c8ace5957e9aced862012430b62e14f/tifffile-2026.3.3.tar.gz", hash = "sha256:d9a1266bed6f2ee1dd0abde2018a38b4f8b2935cb843df381d70ac4eac5458b7", size = 388745, upload-time = "2026-03-03T19:14:38.134Z" }
 wheels = [
@@ -7764,7 +7812,7 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy" },
+    { name = "numpy", marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fd/87/a982ca5b892579397c2b155275cc0119b51feb1701eaefa18acb0245f0a4/tifffile-2026.10.15.tar.gz", hash = "sha256:a5ee666dbd6d62e059830a3450825a2521a981b3f45c07a80ab009484aef56f0", size = 454150, upload-time = "2026-10-16T00:32:10.511Z" }
 wheels = [
