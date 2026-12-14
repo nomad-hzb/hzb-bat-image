@@ -23,10 +23,7 @@ env:
   NOMAD_DOCS_REPO_REF: ""
   # If you want to skip the tests for some plugins, add them here as a single string where
   # each plugin is separated by a comma or a line break
-  # nomad_nexuscreator: its repository is on codebase.helmholtz.cloud, which nomad-plugin-tests
-  # cannot clone from (it only clones from github.com, gitlab.com and gitlab.mpcdf.mpg.de);
-  # its tests run in its own CI.
-  PLUGIN_TESTS_PLUGINS_TO_SKIP: "workflowparsers, simulationworkflowschema, eelsdbparser, nomad_nexuscreator"
+  PLUGIN_TESTS_PLUGINS_TO_SKIP: "workflowparsers, simulationworkflowschema, eelsdbparser"
 
 permissions:
   contents: write

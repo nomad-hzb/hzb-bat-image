@@ -64,7 +64,7 @@ plugins = [
   "nomad-battery-space @ git+https://github.com/nomad-hzb/nomad-battery-space.git@v0.2.6",
   # NeXus files written by NeXusCreator or declaring HZB definitions (NXeis, NXeis_operando),
   # with NeXusValidator's verdict; NeXusCreator recipes (*.nxc.yaml); the app «HZB NeXus files»
-  "nomad-nexuscreator>=0.2,<0.3",
+  "nomad-nexuscreator>=0.2.1,<0.3",
 ]
 jupyter = [
   "jupyter-events",

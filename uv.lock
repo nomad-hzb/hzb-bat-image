@@ -4599,7 +4599,7 @@ requires-dist = [
     { name = "nomad-lab", extras = ["dev", "infrastructure"], marker = "extra == 'dev'", specifier = "==2.0.2" },
     { name = "nomad-lab", extras = ["infrastructure", "parsing"], specifier = "==2.0.2" },
     { name = "nomad-material-processing" },
-    { name = "nomad-nexuscreator", marker = "extra == 'plugins'", specifier = ">=0.2,<0.3" },
+    { name = "nomad-nexuscreator", marker = "extra == 'plugins'", specifier = ">=0.2.1,<0.3" },
     { name = "nomad-normalizer-plugin-bandstructure", marker = "extra == 'plugins'", specifier = ">=1.0.4" },
     { name = "nomad-normalizer-plugin-dos", marker = "extra == 'plugins'", specifier = ">=1.0.7" },
     { name = "nomad-normalizer-plugin-simulation-workflow", marker = "extra == 'plugins'", specifier = ">=1.0.5" },
@@ -4757,15 +4757,15 @@ wheels = [
 
 [[package]]
 name = "nomad-nexuscreator"
-version = "0.2.0"
+version = "0.2.1"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
     { name = "nexuscreator", extra = ["validator"] },
     { name = "nomad-lab" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a7/ba/019661de43870e572e3e3d7696e2ddf7e4a52053679ef253644669e491ca/nomad_nexuscreator-0.2.0.tar.gz", hash = "sha256:8fd0e18e710741bec6f10a82a9a72dd739b03b5ecc6802be0b336536c865a1f5", size = 1019872, upload-time = "2026-12-11T13:53:56.654Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/af/0c7198deae512deb038ccd91ae094523294f551721d2317d535f901dbf93/nomad_nexuscreator-0.2.1.tar.gz", hash = "sha256:7287fbe462c19d3170abca6a0c8583a2266e167871b1b952aee927e2d83471c4", size = 17462, upload-time = "2026-12-14T15:17:34.449Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/76/8e/3d51679112cecbcb258ba5c5ce33eda863412caea561272a736db5aa1ae2/nomad_nexuscreator-0.2.0-py3-none-any.whl", hash = "sha256:f09e837398f35f91a07d1b61b2a02217e55fe2c5ede50ffa011a04cdf2757737", size = 17063, upload-time = "2026-12-11T13:53:54.332Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/aa/4bb351df4cd5b6df225d32fe1944122c60a6120ade7071f6a284225b71d3/nomad_nexuscreator-0.2.1-py3-none-any.whl", hash = "sha256:76b302aa84108cf52b42720595f080507650182e6ea11fbcf7a78e2df5196ff2", size = 17076, upload-time = "2026-12-14T15:17:33.339Z" },
 ]
 
 [[package]]
